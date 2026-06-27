@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ResumeIQ Pro Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold fs-3">
+
+🚀 ResumeIQ Pro
+
+</a>
+
+<a href="/upload" class="btn btn-outline-light">
+
+Analyze Another Resume
+
+</a>
+
+</div>
+
+</nav>
+
+<div class="container py-5">
+
+<div class="row">
+
+<!-- LEFT SIDE -->
+
+<div class="col-lg-4">
+
+<!-- ATS -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body text-center">
+
+<h5 class="text-primary">
+
+ATS SCORE
+
+</h5>
+
+<h1 class="display-2 text-success">
+
+{{ ats_score }}
+
+</h1>
+
+<p>Out of 100</p>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+
+style="width:{{ ats_score }}%">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Resume Strength -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body text-center">
+
+<h5 class="text-primary">
+
+Resume Strength
+
+</h5>
+
+<h2 class="text-{{ strength_color }}">
+
+{{ strength }}
+
+</h2>
+
+<p>
+
+{{ strength_message }}
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Resume Match -->
+
+{% if match_percentage != None %}
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body text-center">
+
+<h5 class="text-primary">
+
+Resume Match
+
+</h5>
+
+<h1 class="display-3 text-info">
+
+{{ match_percentage }}%
+
+</h1>
+
+</div>
+
+</div>
+
+{% endif %}
+
+<!-- Candidate -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>👤 Candidate</h4>
+
+<hr>
+
+<p><strong>Name:</strong><br>{{ name }}</p>
+
+<p><strong>Email:</strong><br>{{ email }}</p>
+
+<p><strong>Phone:</strong><br>{{ phone }}</p>
+
+<p><strong>College:</strong><br>{{ college }}</p>
+
+</div>
+
+</div>
+
+<!-- Skills -->
+
+<div class="card shadow-lg">
+
+<div class="card-body">
+
+<h4>🛠 Skills</h4>
+
+<hr>
+
+{% if skills %}
+
+{% for skill in skills %}
+
+<span class="badge bg-primary m-1">
+
+{{ skill }}
+
+</span>
+
+{% endfor %}
+
+{% else %}
+
+<p>No Skills Found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-lg-8">
+
+<!-- Education -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>🎓 Education</h4>
+
+<hr>
+
+{% if education %}
+
+<ul>
+
+{% for item in education %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No Education Found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Experience -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>💼 Experience</h4>
+
+<hr>
+
+{% if experience %}
+
+<ul>
+
+{% for item in experience %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No Experience Found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Projects -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>📂 Projects</h4>
+
+<hr>
+
+{% if projects %}
+
+<ul>
+
+{% for item in projects %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No Projects Found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Certifications -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>📜 Certifications</h4>
+
+<hr>
+
+{% if certifications %}
+
+<ul>
+
+{% for item in certifications %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No Certifications Found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Matching -->
+
+{% if match_percentage != None %}
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>✅ Matching Skills</h4>
+
+<hr>
+
+{% for skill in matched_skills %}
+
+<span class="badge bg-success m-1">
+
+{{ skill }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>❌ Missing Skills</h4>
+
+<hr>
+
+{% for skill in missing_skills %}
+
+<span class="badge bg-danger m-1">
+
+{{ skill }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+<!-- Suggestions -->
+
+<div class="card shadow-lg mb-4">
+
+<div class="card-body">
+
+<h4>🤖 AI Suggestions</h4>
+
+<hr>
+
+<ul>
+
+{% for suggestion in suggestions %}
+
+<li>{{ suggestion }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Resume -->
+
+<div class="card shadow-lg">
+
+<div class="card-body">
+
+<h4>📄 Resume Preview</h4>
+
+<hr>
+
+<pre>{{ resume_text }}</pre>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
